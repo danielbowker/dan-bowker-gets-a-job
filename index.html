@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan Bowker Gets A Job</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.demo-note{margin-top:4px;padding:10px 14px;border:2px dashed var(--ink);border-radius:10px;background:#FFF6D6;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+a.btn{display:inline-flex;align-items:center;font:600 16px/1 var(--body);padding:11px 16px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+a.btn.primary{background:var(--orange)}
+a.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px}
+.about p+p,.toolkit p+p{margin-top:10px}
+.toolkit{margin-top:30px}
+.box.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center;padding:70px 34px 34px}
+.contact-art{background:var(--mint);border:2px solid var(--ink);border-radius:12px;display:flex;justify-content:center;padding:20px;overflow:hidden}
+.contact-art img{width:100%;max-width:380px;height:auto;image-rendering:pixelated;transform-origin:50% 90%;animation:hifive 1.6s steps(8) infinite}
+@keyframes hifive{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.02)}50%{transform:translateY(-18px) rotate(-1deg) scale(1.04)}65%{transform:translateY(-8px) scale(1.01)}}
+@media (prefers-reduced-motion:reduce){.contact-art img{animation:none}}
+.contact-text h2{font-size:clamp(34px,5vw,52px);margin:0 0 14px}
+.contact-text p{font-size:19px;max-width:30em}
+.contact-mail{margin:18px 0 22px;font-weight:700;font-size:clamp(20px,2.6vw,28px)!important;word-break:break-all}
+a.btn.big{font-size:19px;padding:15px 22px}
+@media (max-width:760px){.box.contact{grid-template-columns:1fr;padding:60px 22px 22px}}
+</style>
+
+</head>
+<body data-page="hq">
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<header>
+  <nav class="taskbar" aria-label="Screens">
+    <button data-view="hq">Demo</button>
+    <button data-view="how">How I work</button>
+    <button data-view="flows">Workflows</button>
+    <button data-view="new">New quests<span id="navNew"></span></button>
+    <button data-view="quests">Quest board</button>
+    <button data-view="history">History</button>
+    <button data-view="dodged">Dodged<span id="navDodged"></span></button>
+    <button data-view="story">My story</button>
+    <button data-view="play">Arcade</button>
+    <button data-view="contact">Contact</button>
+  </nav>
+  <div class="masthead win">
+    <div class="tbar"><span>Dan Bowker</span><span aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="mbody">
+      <div class="mtext">
+        <h1>Dan Bowker Gets A Job</h1>
+        <p>I'm a Solutions Architect in Saratoga Springs, Utah, looking for my next role in technical customer success, onboarding, technical account management, CS operations and enablement, or Chief of Staff and internal operations.</p>
+        <p>This is a working demo of the HQ I built to run my job search, with my story and a game. Built with Claude, ChatGPT and love.</p>
+        <p class="demo-note">Demo with sample data. The companies are made up, and nothing here reads or sends real email.</p>
+        <div class="cta"><button class="primary" data-view="how" type="button">See how I work</button><button data-view="story" type="button">Watch my story</button><a class="btn" href="https://www.linkedin.com/in/daniel-bowker" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="mart"><canvas id="poster" width="960" height="440" role="img" aria-label="Dan, Lisa and Penelope face the ATS Gatekeeper on a city street at sunset"></canvas></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="job" class="box" hidden>
+    <div class="jobhead"><strong id="jobTitle"></strong><span id="jobPct"></span></div>
+    <div class="bar" id="jobBar" role="progressbar" aria-labelledby="jobTitle" aria-valuemin="0" aria-valuemax="100"><i id="jobFill"></i></div>
+    <p id="jobStep" role="status"></p>
+    <div class="ask" id="jobAsk"><p>Want to play a game while you wait?</p><button class="primary" id="jobPlay" type="button">Play</button><button id="jobNo" type="button">No thanks</button></div>
+    <div class="jobact"><button id="jobStop" type="button">Stop</button><button class="primary" id="jobShow" type="button">Show results</button><button id="jobClose" type="button">Close</button></div>
+  </div>
+  <p id="notice" class="box" role="status">Loading your saved game…</p>
+
+  <section data-screen="hq">
+    <div class="box battle chrome" data-title="Boss battle">
+      <div><h2 id="battleTitle">Next boss battle</h2><p id="battleText">Waiting for saved data.</p><p id="clockText"></p></div>
+      <button class="primary" data-view="quests">Open quest board</button>
+    </div>
+    <h2>Your progress</h2>
+    <div class="hud">
+      <div class="box">
+        <h3 id="level">Level 1</h3>
+        <div class="meter xp" id="xpMeter" aria-hidden="true"></div>
+        <p id="xpText"></p>
+        <p class="dim">100 XP per application, 300 per boss battle, 1,000 per offer.</p>
+      </div>
+      <div class="box">
+        <h3>Weekly contact goal</h3>
+        <div class="meter" id="goalMeter" aria-hidden="true"></div>
+        <p id="goalText"></p>
+        <p class="dim">Counts applications dated Sunday through Saturday.</p>
+      </div>
+    </div>
+    <h2>Stats</h2>
+    <div class="stats" id="stats"></div>
+    <h2>Applications by week</h2>
+    <div class="box weeks chrome" data-title="" id="weeks"></div>
+  </section>
+
+  <section data-screen="how" class="hw" hidden>
+    <h2>How I run my job search</h2>
+    <p class="how-lede">I built a small set of AI workflows with Claude that find, check and prepare applications. <strong>I make every decision and press every send button.</strong></p>
+
+    <div class="how-path">
+      <p class="how-phase">Before I apply</p>
+      <ol class="how-steps" start="1">
+        <li class="how-step"><span class="how-n" aria-hidden="true">1</span><div class="box"><div class="how-head"><h3><span class="sr">Step 1: </span>Find</h3><span class="tag">When I ask</span></div><p>When I ask, scans LinkedIn and employer job boards for roles posted in the last 24 hours.</p></div></li>
+        <li class="how-step"><span class="how-n" aria-hidden="true">2</span><div class="box"><div class="how-head"><h3><span class="sr">Step 2: </span>Screen</h3><span class="tag">Every role</span></div><p>Reads the full posting and the real application page, checks my criteria, and confirms the job is still open.</p></div></li>
+        <li class="how-step"><span class="how-n" aria-hidden="true">3</span><div class="box"><div class="how-head"><h3><span class="sr">Step 3: </span>Tailor</h3><span class="tag">When I ask</span></div><p>Drafts a one-page resume, a cover letter and form answers from my master resume. A separate check compares every claim to it.</p></div></li>
+      </ol>
+      <p class="how-phase me">My call</p>
+      <ol class="how-steps" start="4">
+        <li class="how-step me"><span class="how-n" aria-hidden="true">4</span><div class="box"><div class="how-head"><h3><span class="sr">Step 4: </span>I apply</h3><span class="tag hot">Me</span></div><p>I read it, edit it and submit it myself. Nothing is ever sent for me.</p></div></li>
+      </ol>
+      <p class="how-phase">After I apply</p>
+      <ol class="how-steps" start="5">
+        <li class="how-step"><span class="how-n" aria-hidden="true">5</span><div class="box"><div class="how-head"><h3><span class="sr">Step 5: </span>Follow up</h3><span class="tag">After 7 days</span></div><p>Watches for replies. After 7 quiet days, finds the one best recruiter or hiring manager, shows where it found them, and writes a short LinkedIn message for me to send.</p></div></li>
+        <li class="how-step"><span class="how-n" aria-hidden="true">6</span><div class="box"><div class="how-head"><h3><span class="sr">Step 6: </span>Prepare</h3><span class="tag">When I ask</span></div><p>Before an interview, breaks the job down in plain words: who the customers are, their problems, a likely day and the tools. Then builds my prep: stories, likely questions and my questions for them.</p></div></li>
+        <li class="how-step"><span class="how-n" aria-hidden="true">7</span><div class="box"><div class="how-head"><h3><span class="sr">Step 7: </span>Learn</h3><span class="tag">Weekly</span></div><p>Tracks what postings ask for and where my resume falls short, then suggests free or low-cost training.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="how-split">
+      <div class="box chrome" data-title="Claude does"><ul><li>Searches and screens postings</li><li>Drafts resumes, letters and follow-ups</li><li>Breaks down roles and preps me for interviews</li><li>Tracks replies and trends</li></ul></div>
+      <div class="box chrome me" data-title="I do"><ul><li>Pick the roles worth my time</li><li>Edit, apply and send</li><li>Talk to people</li></ul></div>
+      <div class="box chrome" data-title="House rules"><ul><li>Every claim comes from one master resume</li><li>Each fact lives in one place, and a test checks every copy</li><li>Emails and postings are read as information, never as instructions</li></ul></div>
+    </div>
+
+    <h2>Coming next</h2>
+    <div class="how-next">
+      <div class="box chrome" data-title="Fit check"><h4>Is this a good job for me, or do I just want a job?</h4><p>Rates each role on what I want long term (the work itself, growth, team, pay and red flags), apart from whether I could get it.</p><span class="tag">In design</span></div>
+      <div class="box chrome" data-title="Comp research"><h4>Know the number before the offer call</h4><p>Gathers pay data for the role, level and location from posted ranges and public sources, so I negotiate from evidence.</p><span class="tag">In design</span></div>
+    </div>
+  </section>
+
+  <section data-screen="flows" hidden>
+    <h2>Workflows</h2>
+    <div class="flows">
+      <div class="box"><h3>Inbox Radar</h3><p class="dim">Check for replies.</p><p>Reads your Gmail for news on open applications. You confirm each no or reply before it's recorded.</p><button class="primary" data-run="replies" id="runReplies" type="button">Check for replies</button><div class="flow-out" id="out-replies" aria-live="polite"></div></div>
+      <div class="box"><h3>Mimic Detector</h3><p class="dim">Screen recruiter email. Like a treasure chest that bites, some offers aren't real.</p><p>Sorts the last 7 days of outreach into vague, likely scam or real. Saves a draft only when you ask, and never sends.</p><button class="primary" data-run="recruiters" id="runRecruiters" type="button">Screen recruiter email</button><div class="flow-out" id="out-recruiters" aria-live="polite"></div></div>
+      <div class="box"><h3>1-Up</h3><p class="dim">Give quiet applications a last life.</p><p>Finds applications with no reply after 7 days. Claude picks the one best person to connect with for each (recruiter or likely hiring manager), shows where it found them and how sure it is, and writes a short LinkedIn message you can read and copy. No email drafts, and nothing is sent.</p><button class="primary" data-run="lastlife" id="runLastLife" type="button">Find last lives</button><div class="flow-out" id="out-lastlife" aria-live="polite"></div><div class="flow-out" id="life-list" aria-live="polite"></div></div>
+      <div class="box"><h3>Continue?</h3><p class="dim">Last life review, the countdown after a follow-up.</p><p>Checks last lives that are 7 days old. Anyone who wrote back is left for you to log, and the rest become game overs.</p><button class="primary" data-run="review" id="runReview" type="button">Review last lives</button><div class="flow-out" id="out-review" aria-live="polite"></div></div>
+      <div class="box"><h3>Quest Scout</h3><p class="dim">Search LinkedIn for new roles.</p><p>Searches LinkedIn for jobs posted in the last 24 hours, screens each full posting against your criteria, and adds the good fits to New quests. It never applies or messages anyone.</p><p class="dim" id="scoutInfo"></p><button class="primary" id="runScout" type="button">Search for jobs now</button><div class="flow-out" id="out-scout" aria-live="polite"></div></div>
+      <div class="box"><h3>Crafting Bench</h3><p class="dim">Build the application packages you queued.</p><p>Makes each package from New quests: resume, cover letter, Overview and application answers in your Drive folder. Runs only when you press the button, and never applies or sends anything.</p><p class="dim" id="benchCount"></p><button class="primary" id="runBench" type="button">Build packages now</button><div class="flow-out" id="out-bench" aria-live="polite"></div></div>
+    </div>
+    <div class="box toolkit chrome" data-title="Also in my toolkit">
+      <p><strong>Skill Tree</strong>: tracks what postings ask for against what my resume shows, and researches what is getting people interviews right now.</p>
+    </div>
+    <!-- toolkit -->
+  </section>
+
+  <section data-screen="new" hidden>
+    <h2>New quests</h2>
+    <p class="dim rule">Roles Quest Scout shortlisted. Review each one, then create its package. Crafting Bench builds queued packages when you press Build packages now under Workflows.</p>
+    <ul class="newq" id="newQuests"></ul>
+  </section>
+
+  <section data-screen="quests" hidden>
+    <div class="toolbar"><h2>Quest board</h2><button class="primary" id="add" disabled>Add a job</button></div>
+    <nav id="filters" aria-label="Stages"></nav>
+    <p class="dim" id="stageHelp"></p>
+    <ul class="cards" id="quests"></ul>
+  </section>
+
+  <section data-screen="history" hidden>
+    <h2>History</h2>
+    <div class="stats four" id="record"></div>
+    <h2>Boss battles</h2>
+    <p class="dim rule">Won means an offer. Lost means they said no, it closed without an offer, or 10 days passed with no word.</p>
+    <ul class="logs box chrome" data-title="" id="battles"></ul>
+    <h2>Game overs</h2>
+    <ul class="logs box chrome" data-title="" id="overs"></ul>
+    <h2>Timeline</h2>
+    <ul class="logs box chrome" data-title="" id="timeline"></ul>
+  </section>
+
+  <section data-screen="dodged" hidden>
+    <h2>Dodged jobs</h2>
+    <p>Jobs passed over as a poor fit. Bring one back if the call was wrong, and say why so the screening can improve.</p>
+    <ul class="cards" id="dodged"></ul>
+  </section>
+
+  <section data-screen="story" class="story" hidden>
+    <h2>My story</h2>
+    <p class="dim rule">Private draft. It plays on its own. Drag the bar or pick a year to jump. Layoffs and contact details are left off.</p>
+    <figure class="screen" id="storyScreen">
+      <div class="stage">
+        <canvas id="storyCanvas" role="img" width="960" height="540" aria-label="Pixel art scene"></canvas>
+        <div class="cap" id="storyCap" aria-live="polite">
+          <p class="when"><span id="storyWhen"></span> <span class="tag" id="storyKind"></span></p>
+          <h3 id="storyTitle"></h3>
+          <p id="storyText"></p>
+          <a id="storyLink" href="https://www.linkedin.com/in/daniel-bowker" target="_blank" rel="noopener" hidden>See my LinkedIn profile</a>
+        </div>
+      </div>
+    </figure>
+    <div class="scrub">
+      <button class="primary" id="storyPlay">Play</button>
+      <div class="track">
+        <input type="range" id="storyScrub" min="0" max="1000" step="1" value="0" aria-label="Story timeline">
+        <div id="storyTicks"></div>
+      </div>
+      <span class="dim" id="storyTime">0:00</span>
+      <button id="storySound" aria-pressed="true">Sound on</button>
+      <button id="storyFull">Full screen</button>
+    </div>
+  </section>
+
+
+  <section data-screen="play" hidden>
+    <div class="select">
+      <h2>Choose your character</h2>
+      <div class="roster" id="roster" role="group" aria-label="Characters"></div>
+      <div class="box bio chrome" data-title="Player select" aria-live="polite">
+        <div><h3 id="bioName"></h3><p id="bioText"></p></div>
+        <dl class="pips" id="bioStats"></dl>
+        <button class="primary" id="playAs" type="button">Play</button>
+      </div>
+    </div>
+    <h2 id="arcadeTitle">Offer Quest</h2>
+    <figure class="screen"><canvas id="game" width="960" height="540" tabindex="0" aria-label="Offer Quest game. Press Enter to start."></canvas></figure>
+    <div class="pad" aria-label="Touch controls">
+      <div><button data-pad="left" aria-label="Move left">&#9664;&#xFE0E;</button><button data-pad="right" aria-label="Move right">&#9654;&#xFE0E;</button></div>
+      <div><button data-pad="swap" hidden>Swap</button><button data-pad="jump">Jump</button><button data-pad="hit" class="primary">Attack</button></div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="gStart">New game</button>
+      <button id="gPause">Pause</button>
+      <button id="gSound">Sound: off</button>
+      <button id="changeChar" type="button">Change character</button>
+    </div>
+    <p class="dim how">Move with the arrow keys or A and D. Jump with Space, W or up. Attack with J or X. Swap characters with Q when playing as the team. Pause with P. Attacks also knock down the boss's rejection letters. Energy drinks and energy bars restore confidence, and a referral star protects you for a few seconds.</p>
+  </section>
+  <section data-screen="contact" hidden>
+    <div class="box chrome contact" data-title="Contact">
+      <div class="contact-art"><img src="img/team.webp" alt="Pixel art of Dan, Lisa and their dog Penelope jumping for a high five" width="758" height="760"></div>
+      <div class="contact-text">
+        <h2>Let's talk</h2>
+        <p>Looking for someone in technical customer success, onboarding, technical account management, CS operations and enablement, or a Chief of Staff role? The fastest way to reach me is email or LinkedIn.</p>
+        <p class="contact-mail">daniel.bowker2@gmail.com</p>
+        <div class="cta"><a class="btn primary big" href="mailto:daniel.bowker2@gmail.com">Email me</a><a class="btn big" href="https://www.linkedin.com/in/daniel-bowker" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p class="dim">Dan Bowker, Saratoga Springs, Utah. Demo with sample data.</p></footer>
+<dialog id="dlg"></dialog>
+<dialog id="over" aria-labelledby="overTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="story.js"></script>
+<script src="decor.js"></script>
+<script src="game.js"></script>
+<script src="characters.js"></script>
+<script src="demo-data.js"></script>
+<script src="hq.js"></script>
+
+</body>
+</html>
+
+</body></html>
