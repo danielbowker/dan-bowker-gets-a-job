@@ -27,21 +27,28 @@ a.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .toolkit{margin-top:30px}
 .box.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center;padding:70px 34px 34px}
 .contact-art{background:var(--mint);border:2px solid var(--ink);border-radius:12px;display:flex;justify-content:center;padding:20px;overflow:hidden}
-.contact-art img{width:100%;max-width:380px;height:auto;image-rendering:pixelated;transform-origin:50% 90%;animation:hifive 1.6s steps(8) infinite}
+.contact-art img{width:100%;max-width:380px;height:auto;image-rendering:pixelated;transform-origin:50% 90%;animation:hifive 1.6s steps(8) 2}
+.contact-art:hover img{animation:hifive-again 1.6s steps(8) infinite}
 @keyframes hifive{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.02)}50%{transform:translateY(-18px) rotate(-1deg) scale(1.04)}65%{transform:translateY(-8px) scale(1.01)}}
-@media (prefers-reduced-motion:reduce){.contact-art img{animation:none}}
+@keyframes hifive-again{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.02)}50%{transform:translateY(-18px) rotate(-1deg) scale(1.04)}65%{transform:translateY(-8px) scale(1.01)}}
+@media (prefers-reduced-motion:reduce){.contact-art img,.contact-art:hover img{animation:none}}
 .contact-text h2{font-size:clamp(34px,5vw,52px);margin:0 0 14px}
 .contact-text p{font-size:19px;max-width:30em}
 .contact-mail{margin:18px 0 22px;font-weight:700;font-size:clamp(20px,2.6vw,28px)!important;word-break:break-all}
 a.btn.big{font-size:19px;padding:15px 22px}
 @media (max-width:760px){.box.contact{grid-template-columns:1fr;padding:60px 22px 22px}}
+body[data-page="hq"] main{display:flex;flex-direction:column}
+body[data-page="hq"] main>*{min-width:0}
+body[data-page="hq"] main>#job,body[data-page="hq"] main>#notice{order:-2}
+body[data-page="hq"] main>[data-screen="how"][hidden]{display:block!important;order:-1;margin-bottom:48px}
 </style>
 
 </head>
 <body data-page="hq">
 <canvas id="backdrop" aria-hidden="true"></canvas>
 <header>
-  <nav class="taskbar" aria-label="Screens">
+  <nav class="taskbar" id="screens" aria-label="Screens">
+    <button class="navtoggle" type="button" aria-expanded="false" aria-controls="screens">Menu</button>
     <button data-view="hq">Demo</button>
     <button data-view="how">How I work</button>
     <button data-view="flows">Workflows</button>
@@ -53,15 +60,21 @@ a.btn.big{font-size:19px;padding:15px 22px}
     <button data-view="play">Arcade</button>
     <button data-view="contact">Contact</button>
   </nav>
+  <script>
+  (function(){var n=document.getElementById("screens"),t=n.querySelector(".navtoggle");
+  function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o);t.textContent=o?"Close":"Menu"}
+  t.addEventListener("click",function(){set(!n.classList.contains("open"))});
+  n.addEventListener("click",function(e){if(e.target.closest("[data-view]"))set(false)});})();
+  </script>
   <div class="masthead win">
     <div class="tbar"><span>Dan Bowker</span><span aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="mbody">
       <div class="mtext">
         <h1>Dan Bowker Gets A Job</h1>
-        <p>I'm a Solutions Architect in Saratoga Springs, Utah, looking for my next role in technical customer success, onboarding, technical account management, CS operations and enablement, or Chief of Staff and internal operations.</p>
-        <p>This is a working demo of the HQ I built to run my job search, with my story and a game. Built with Claude, ChatGPT and love.</p>
-        <p class="demo-note">Demo with sample data. The companies are made up, and nothing here reads or sends real email.</p>
-        <div class="cta"><button class="primary" data-view="how" type="button">See how I work</button><button data-view="story" type="button">Watch my story</button><a class="btn" href="https://www.linkedin.com/in/daniel-bowker" target="_blank" rel="noopener">LinkedIn</a></div>
+        <p>Solutions Architect in Saratoga Springs, Utah, looking for a role in technical customer success, onboarding, technical account management, CS operations and enablement, or Chief of Staff.</p>
+        <p>Below is a working demo of the HQ I built with Claude, ChatGPT and love to run my job search.</p>
+        <p class="demo-note">Sample data only. The companies are made up, and no real email is read or sent.</p>
+        <div class="cta"><button class="primary" data-view="how" type="button">See how I work</button><button data-view="contact" type="button">Contact me</button><a class="btn" href="https://www.linkedin.com/in/daniel-bowker" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
       <div class="mart"><canvas id="poster" width="960" height="440" role="img" aria-label="Dan, Lisa and Penelope face the ATS Gatekeeper on a city street at sunset"></canvas></div>
     </div>
@@ -135,8 +148,8 @@ a.btn.big{font-size:19px;padding:15px 22px}
 
     <h2>Coming next</h2>
     <div class="how-next">
-      <div class="box chrome" data-title="Fit check"><h4>Is this a good job for me, or do I just want a job?</h4><p>Rates each role on what I want long term (the work itself, growth, team, pay and red flags), apart from whether I could get it.</p><span class="tag">In design</span></div>
-      <div class="box chrome" data-title="Comp research"><h4>Know the number before the offer call</h4><p>Gathers pay data for the role, level and location from posted ranges and public sources, so I negotiate from evidence.</p><span class="tag">In design</span></div>
+      <div class="box chrome" data-title="Fit check"><h3>Is this a good job for me, or do I just want a job?</h3><p>Rates each role on what I want long term (the work itself, growth, team, pay and red flags), apart from whether I could get it.</p><span class="tag">In design</span></div>
+      <div class="box chrome" data-title="Comp research"><h3>Know the number before the offer call</h3><p>Gathers pay data for the role, level and location from posted ranges and public sources, so I negotiate from evidence.</p><span class="tag">In design</span></div>
     </div>
   </section>
 

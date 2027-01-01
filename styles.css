@@ -37,6 +37,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .taskbar button{border-color:transparent;box-shadow:none;background:transparent;font-size:15px;padding:9px 14px}
 .taskbar button:hover{background:var(--soft)}
 .taskbar button[aria-current="page"]{background:var(--blue);color:#fff;border-color:var(--ink)}
+.taskbar .navtoggle{display:none}
+@media (max-width:760px){.taskbar{margin-bottom:20px}.taskbar .navtoggle{display:inline-flex;order:2;margin-left:auto;border-color:var(--ink)}.taskbar:not(.open) button[data-view]:not([aria-current="page"]){display:none}.taskbar.open button[data-view]{flex:1 1 40%;justify-content:flex-start}}
 #navNew:not(:empty),#navDodged:not(:empty){display:inline-block;min-width:22px;margin-left:6px;padding:2px 6px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:13px}
 
 /* ---------- windows ---------- */
@@ -180,7 +182,7 @@ section[data-screen="dodged"]>p{max-width:65ch}
 #job{position:sticky;top:10px;z-index:4;margin-bottom:26px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
 .jobhead{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font:400 24px/1.1 var(--mono)}
 #job .bar{grid-column:1/-1;height:22px;padding:3px;border:2px solid var(--ink);border-radius:6px}
-#job .bar i{display:block;height:100%;width:0;border-radius:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,transparent 14px 17px);transition:width .3s}
+#job .bar i{display:block;height:100%;width:100%;clip-path:inset(0 100% 0 0);border-radius:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,transparent 14px 17px);transition:clip-path .3s}
 #job[data-state="error"] .bar i{background:var(--pink)}
 #jobStep{font-size:14px;overflow-wrap:anywhere}
 .ask{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:6px 0}
@@ -331,5 +333,5 @@ footer{padding-top:40px;padding-bottom:34px}
 .how-split .me.chrome::before{background:var(--orange)}
 .how-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
 .how-next .box{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.how-next h4{margin:0;font-size:19px;line-height:1.2}
+.how-next .box>h3{margin:0;padding:0;background:none;color:var(--ink);border:0;font:700 19px/1.2 var(--display);text-wrap:wrap}
 .how-next .chrome::before{background:var(--mint)}
