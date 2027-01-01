@@ -398,7 +398,7 @@ function renderJob(){
   $("jobStep").textContent=run.step;
   $("jobPct").textContent=pct+"%";
   $("jobBar").setAttribute("aria-valuenow",String(pct));
-  $("jobFill").style.width=pct+"%";
+  $("jobFill").style.clipPath="inset(0 "+(100-pct)+"% 0 0)";
   box.dataset.state=run.state;
   $("jobAsk").hidden=!(running&&!run.declined&&view!=="play");
   $("jobStop").hidden=!running;
